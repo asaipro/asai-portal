@@ -31,148 +31,401 @@
   </script>
   <style>
     :root {
-      --bg: #0c1017;
-      --card: #141b26;
-      --text: #e6edf3;
-      --muted: #9fb0c3;
-      --accent: #4ea1ff;
-      --border: #263244;
+      color-scheme: light;
+      --paper: #f5f6f4;
+      --surface: #ffffff;
+      --ink: #172b3a;
+      --muted: #596b78;
+      --navy: #173b52;
+      --accent: #28627a;
+      --line: #d9e0e2;
+      --soft: #edf2f2;
+      --max: 1120px;
     }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
     }
-    .wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 48px 20px 72px;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
-      margin-bottom: 32px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
+
+    a {
       color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
     }
-    h1 { margin: 0 0 8px; font-size: 32px; }
-    h2 { margin: 0 0 14px; font-size: 20px; }
-    p { margin: 0 0 12px; color: var(--muted); }
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 20px;
+
+    a:hover { color: var(--navy); }
+
+    .topline {
+      height: 5px;
+      background: var(--navy);
     }
-    ul { margin: 0; padding-left: 20px; }
-    li { margin-bottom: 10px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(var(--max), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .monogram {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #b8c8ce;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 17px;
+      letter-spacing: -1px;
+    }
+
+    .identity-name {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .identity-type {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.35px;
+      text-transform: uppercase;
+    }
+
+    .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 25px;
+    }
+
+    .navigation a {
+      color: #405564;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .navigation a:hover { color: var(--accent); }
+
+    main { padding-top: 54px; padding-bottom: 64px; }
+
+    .hero {
+      padding: 8px 0 39px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 38px;
+    }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.65px;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 0 0 17px;
+      font-size: clamp(35px, 5vw, 56px);
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+    }
+
+    .founder-line {
+      margin: 0 0 13px;
+      color: #405564;
+      font-size: 15px;
+    }
+
+    .hero-description {
+      max-width: 790px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 42px;
+      padding: 30px 0 34px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    .section-heading {
+      margin: 2px 0 0;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    .section-content { min-width: 0; }
+
+    .publication-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: publication;
+    }
+
+    .publication-list li {
+      position: relative;
+      padding: 0 0 17px 39px;
+      margin: 0 0 17px;
+      border-bottom: 1px solid #e8ecec;
+      color: var(--muted);
+    }
+
+    .publication-list li:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .publication-list li::before {
+      counter-increment: publication;
+      content: counter(publication, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: #84969e;
+      font-family: Georgia, serif;
+      font-size: 13px;
+    }
+
+    .publication-list strong { color: var(--ink); }
+
+    .section-content p {
+      margin: 0 0 15px;
+      color: var(--muted);
+    }
+
+    .section-content p:last-child { margin-bottom: 0; }
+
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
+      gap: 9px;
     }
-    .pill {
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 14px;
+
+    .profile-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 39px;
+      padding: 7px 13px;
+      border: 1px solid #cbd6d9;
+      background: var(--surface);
+      color: #294c60;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
     }
-    footer {
-      color: var(--muted);
-      font-size: 14px;
-      margin-top: 28px;
+
+    .profile-link:hover {
+      background: var(--soft);
+      border-color: #9fb4bc;
+    }
+
+    .contact-line { margin-bottom: 9px !important; }
+
+    .site-footer {
+      background: #eaf0f0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      padding-top: 23px;
+      padding-bottom: 25px;
+      color: #60717b;
+      font-size: 12px;
+      letter-spacing: .15px;
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 18px;
+        padding-bottom: 17px;
+        gap: 16px;
+      }
+
+      .navigation {
+        justify-content: flex-start;
+        gap: 17px;
+      }
+
+      main { padding-top: 37px; }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px 0 28px;
+      }
+
+      .section-heading { font-size: 21px; }
+      .hero { padding-bottom: 29px; margin-bottom: 25px; }
+      .header-inner, main, .footer-inner {
+        width: min(100% - 36px, var(--max));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .navigation { gap: 12px 15px; }
+      .navigation a { font-size: 12px; }
+      .publication-list li { padding-left: 32px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="tag">Tetouan, Morocco · Independent Research Initiative</div>
-      <h1>AlKarch Sovereign AI (ASAI)</h1>
-      <p>
+  <div class="topline"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="identity" href="#top" aria-label="AlKarch Sovereign AI">
+        <span class="monogram" aria-hidden="true">AS</span>
+        <span>
+          <span class="identity-name">AlKarch Sovereign AI</span>
+          <span class="identity-type">Independent Research Initiative</span>
+        </span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#publications">Research</a>
+        <a href="#sovereign-ai">Sovereign AI</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Tetouan, Morocco · Independent Research Initiative</p>
+      <h1 id="page-title">AlKarch Sovereign AI (ASAI)</h1>
+      <p class="founder-line">
         Founded by <strong>Khalid Al Karch</strong> (<code>k.alkarch</code>) ·
         ORCID: <a href="https://orcid.org/0009-0005-4986-9158">0009-0005-4986-9158</a>
       </p>
-      <p>
+      <p class="hero-description">
         Conceptual and technical research on Sovereign AI, AI Governance, Digital Sovereignty,
         Root Memory Architecture, and unified agent systems.
       </p>
-    </header>
-
-    <section>
-      <h2>Core Publications &amp; Frameworks</h2>
-      <ul>
-        <li>
-          <strong>B2AppX — Web Experience Architecture</strong> —
-          DOI: <a href="https://doi.org/10.5281/zenodo.23093737">10.5281/zenodo.23093737</a>
-        </li>
-        <li>
-          <strong>SVNEPAI (The Automated Phone)</strong> —
-          DOI: <a href="https://doi.org/10.5281/zenodo.23328603">10.5281/zenodo.23328603</a>
-        </li>
-        <li>
-          <strong>Pressure and Attack in the Context of the Digital Coup</strong> —
-          DOI: <a href="https://doi.org/10.5281/zenodo.25402660">10.5281/zenodo.25402660</a>
-        </li>
-        <li>
-          Additional 2026 series works cataloged on Zenodo &amp; Google Scholar:
-          <em>Root Memory Architecture</em>, <em>Governance Principles</em>, <em>The Digital Coup</em>, and <em>Beyond Technology</em>.
-        </li>
-      </ul>
     </section>
 
-    <section id="sovereign-ai">
-      <h2>What Is Sovereign AI?</h2>
-      <p>
-        <strong>Sovereign AI</strong> is the capacity to design, deploy, audit, and govern artificial
-        intelligence systems within defined legal, operational, and technical boundaries—ensuring
-        control over data, weights, infrastructure, and execution without reliance on a single
-        external vendor.
-      </p>
-      <p>
-        Within <strong>AlKarch Sovereign AI (ASAI)</strong>, sovereignty is treated as a layered
-        engineering property across storage, inference, memory architecture (<em>Root Memory
-        Architecture</em>), and agentic workflows (<em>SVNEPAI</em>), anchored by persistent
-        identifiers such as ORCID (<code>0009-0005-4986-9158</code>) and Zenodo DOIs.
-      </p>
-    </section>
-
-    <section>
-      <h2>Profiles &amp; Archives</h2>
-      <div class="links">
-        <a class="pill" href="https://orcid.org/0009-0005-4986-9158">ORCID</a>
-        <a class="pill" href="https://www.zotero.org/khalidalkarch">Zotero</a>
-        <a class="pill" href="https://ma.linkedin.com/in/khalidalkarch">LinkedIn</a>
-        <a class="pill" href="https://synapsesocial.com/khalidalkarch">Synapse Social</a>
-        <a class="pill" href="https://zenodo.org/communities/alkarchsovereignai">Zenodo Community</a>
-        <a class="pill" href="https://asaipro.blogspot.com">ASAI Blog (Blogger)</a>
-        <a class="pill" href="https://soventrai.blogspot.com">Soventra AI Blog</a>
+    <section class="section" id="publications">
+      <h2 class="section-heading">Core Publications &amp; Frameworks</h2>
+      <div class="section-content">
+        <ul class="publication-list">
+          <li>
+            <strong>B2AppX — Web Experience Architecture</strong> —
+            DOI: <a href="https://doi.org/10.5281/zenodo.23093737">10.5281/zenodo.23093737</a>
+          </li>
+          <li>
+            <strong>SVNEPAI (The Automated Phone)</strong> —
+            DOI: <a href="https://doi.org/10.5281/zenodo.23328603">10.5281/zenodo.23328603</a>
+          </li>
+          <li>
+            <strong>Pressure and Attack in the Context of the Digital Coup</strong> —
+            DOI: <a href="https://doi.org/10.5281/zenodo.25402660">10.5281/zenodo.25402660</a>
+          </li>
+          <li>
+            Additional 2026 series works cataloged on Zenodo &amp; Google Scholar:
+            <em>Root Memory Architecture</em>, <em>Governance Principles</em>, <em>The Digital Coup</em>, and <em>Beyond Technology</em>.
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section>
-      <h2>Contact &amp; Academic Correspondence</h2>
-      <p>Email: <a href="mailto:khalidalkarch@gmail.com">khalidalkarch@gmail.com</a></p>
-      <p>Updated academic CV submitted to IGDORE (<code>info@igdore.org</code>).</p>
+    <section class="section" id="sovereign-ai">
+      <h2 class="section-heading">What Is Sovereign AI?</h2>
+      <div class="section-content">
+        <p>
+          <strong>Sovereign AI</strong> is the capacity to design, deploy, audit, and govern artificial
+          intelligence systems within defined legal, operational, and technical boundaries—ensuring
+          control over data, weights, infrastructure, and execution without reliance on a single
+          external vendor.
+        </p>
+        <p>
+          Within <strong>AlKarch Sovereign AI (ASAI)</strong>, sovereignty is treated as a layered
+          engineering property across storage, inference, memory architecture (<em>Root Memory
+          Architecture</em>), and agentic workflows (<em>SVNEPAI</em>), anchored by persistent
+          identifiers such as ORCID (<code>0009-0005-4986-9158</code>) and Zenodo DOIs.
+        </p>
+      </div>
     </section>
 
-    <footer>
+    <section class="section" id="profiles">
+      <h2 class="section-heading">Profiles &amp; Archives</h2>
+      <div class="section-content">
+        <div class="links">
+          <a class="profile-link" href="https://orcid.org/0009-0005-4986-9158">ORCID</a>
+          <a class="profile-link" href="https://www.zotero.org/khalidalkarch">Zotero</a>
+          <a class="profile-link" href="https://ma.linkedin.com/in/khalidalkarch">LinkedIn</a>
+          <a class="profile-link" href="https://synapsesocial.com/khalidalkarch">Synapse Social</a>
+          <a class="profile-link" href="https://zenodo.org/communities/alkarchsovereignai">Zenodo Community</a>
+          <a class="profile-link" href="https://asaipro.blogspot.com">ASAI Blog (Blogger)</a>
+          <a class="profile-link" href="https://soventrai.blogspot.com">Soventra AI Blog</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-heading">Contact &amp; Academic Correspondence</h2>
+      <div class="section-content">
+        <p class="contact-line">Email: <a href="mailto:khalidalkarch@gmail.com">khalidalkarch@gmail.com</a></p>
+        <p>Updated academic CV submitted to IGDORE (<code>info@igdore.org</code>).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
       sovereignai.eu.org · Independent research portal (separate from Blogger publishing feeds).
-    </footer>
-  </div>
+    </div>
+  </footer>
 </body>
 </html>
